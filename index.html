@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pinky Notes ✨</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --pink-dark: #ff69b4;
+            --pink-light: #ffb6c1;
+            --pink-bg: #ffe4e1;
+            --white: #ffffff;
+        }
+
+        body {
+            background-color: var(--pink-bg);
+            font-family: 'Quicksand', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        /* Dekorasi Floating Bubbles */
+        .bubble {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+            z-index: -1;
+            animation: float 10s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+
+        .container {
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(255, 105, 180, 0.2);
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            border: 4px solid var(--pink-light);
+            position: relative;
+        }
+
+        h1 { 
+            color: var(--pink-dark); 
+            margin-bottom: 5px;
+            font-size: 2rem;
+        }
+
+        .subtitle { 
+            color: var(--pink-light); 
+            font-weight: bold;
+            margin-bottom: 25px;
+            display: block;
+        }
+
+        .input-group { 
+            display: flex; 
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 2px solid var(--pink-light);
+            border-radius: 20px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        input:focus {
+            border-color: var(--pink-dark);
+            box-shadow: 0 0 8px rgba(255, 105, 180, 0.3);
+        }
+
+        button {
+            background: var(--pink-dark);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+
+        button:hover {
+            transform: scale(1.1) rotate(3deg);
+            background: #ff1493;
+        }
+
+        ul { 
+            list-style: none; 
+            padding: 0; 
+            text-align: left;
+        }
+
+        li {
+            background: #fff5f7;
+            margin-bottom: 12px;
+            padding: 15px;
+            border-radius: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #d14780;
+            border-left: 6px solid var(--pink-dark);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+
+        li:hover {
+            transform: translateX(5px);
+            background: #ffeef2;
+        }
+
+        .delete-btn {
+            background: #ffb6c1;
+            color: white;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 12px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .delete-btn:hover {
+            background: #ff4d4d;
+        }
+
+        /* Animasi Hinge Custom */
+        .fall-down {
+            animation: hinge 2s forwards;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bubble" style="width: 50px; height: 50px; left: 10%; bottom: -50px;"></div>
+    <div class="bubble" style="width: 80px; height: 80px; left: 80%; bottom: -80px; animation-delay: 2s;"></div>
+
+    <div class="container animate__animated animate__zoomIn">
+        <header>
+            <h1>Pinky Notes <span id="logo-icon">🎀</span></h1>
+            <span class="subtitle">Catat mimpimu hari ini! ✨</span>
+        </header>
+
+        <div class="input-group">
+            <input type="text" id="noteInput" placeholder="Ketik sesuatu yang lucu...">
+            <button onclick="addNote()">Simpan</button>
+        </div>
+
+        <ul id="noteList">
+            </ul>
+    </div>
+
+    <script>
+        // Fungsi Tambah Catatan
+        function addNote() {
+            const input = document.getElementById('noteInput');
+            const noteList = document.getElementById('noteList');
+
+            if (input.value.trim() === "") {
+                alert("Ups! Isi dulu ya manisnya ✨");
+                return;
+            }
+
+            const li = document.createElement('li');
+            li.className = "animate__animated animate__bounceInLeft";
+            
+            li.innerHTML = `
+                <span>${input.value}</span>
+                <div class="delete-btn" onclick="removeNote(this)">✖</div>
+            `;
+
+            noteList.appendChild(li);
+            input.value = "";
+            
+            // Animasi ikon logo sebentar
+            const logo = document.getElementById('logo-icon');
+            logo.classList.add('animate__animated', 'animate__heartBeat');
+            setTimeout(() => logo.classList.remove('animate__heartBeat'), 1000);
+        }
+
+        // Fungsi Hapus dengan Animasi Lucu
+        function removeNote(btn) {
+            const item = btn.parentElement;
+            item.classList.remove('animate__bounceInLeft');
+            item.classList.add('animate__animated', 'animate__hinge'); // Animasi jatuh
+            
+            // Tunggu animasi selesai baru hapus dari DOM
+            setTimeout(() => {
+                item.remove();
+            }, 2000);
+        }
+
+        // Jalankan input dengan tombol Enter
+        document.getElementById('noteInput').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                addNote();
+            }
+        });
+    </script>
+</body>
+</html>
